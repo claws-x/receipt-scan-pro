@@ -41,6 +41,15 @@ ReceiptScan Pro - 发票/收据 OCR 工具
 
 ---
 
+## Git 推送状态
+- ✅ **本地 Gitea**: 已推送 (http://localhost:3000/SixDSpace/receipt-scan-pro.git)
+- ✅ **GitHub.com**: 已推送 (git@github.com:claws-x/receipt-scan-pro.git)
+- **推送时间**: 2026-04-23 06:50
+- **推送方式**: SSH
+- **提交历史**: 3 次提交
+
+---
+
 ## 执行记录
 
 ### 2024-04-22 15:32 - 初始开发
