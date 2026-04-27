@@ -1,0 +1,108 @@
+"app.title" = "ReceiptScan Pro";
+
+"common.ok" = "知道了";
+"common.cancel" = "取消";
+"common.save" = "保存";
+"common.edit" = "编辑";
+"common.delete" = "删除";
+"common.done" = "完成";
+"common.saveAnyway" = "仍然保存";
+
+"error.operationFailed" = "操作失败";
+"error.genericRetry" = "请稍后重试。";
+"error.saveFailedFormat" = "保存失败：%@";
+"error.deleteFailedFormat" = "删除失败：%@";
+
+"store.saveFailed" = "保存失败";
+"store.loadFailed" = "加载失败";
+"store.deleteFailed" = "删除失败";
+"store.notFound" = "未找到记录";
+
+"ocr.invalidImage" = "无效的图片";
+"ocr.noTextFound" = "未识别到文字";
+"ocr.recognitionFailed" = "识别失败";
+
+"scan.instruction" = "将发票/收据放入框内";
+"scan.selectFromPhotos" = "从相册选择";
+"scan.takePhoto" = "拍照";
+"scan.processing" = "正在识别...";
+"scan.scanReceipt" = "扫描收据";
+"scan.unableToScan" = "无法继续扫描";
+"scan.photoLibraryUnavailable" = "当前设备无法访问照片库。";
+"scan.cameraUnavailable" = "当前设备没有可用相机。请在真机上拍照，或先从相册选择图片。";
+"scan.recognitionResult" = "识别结果";
+"scan.confirmReceipt" = "确认收据";
+"scan.invalidAmount" = "请输入有效金额。";
+
+"receipt.untitled" = "未命名收据";
+
+"field.title" = "标题";
+"field.merchant" = "商家";
+"field.amount" = "金额";
+"field.currency" = "货币";
+"field.date" = "日期";
+"field.address" = "店铺地址";
+"field.phoneNumber" = "电话";
+"field.category" = "分类";
+"field.customCategory" = "自定义分类";
+"field.lineItems" = "商品明细";
+"field.ocrText" = "识别原文";
+"field.notes" = "备注";
+
+"category.dining" = "餐饮";
+"category.transport" = "交通";
+"category.office" = "办公";
+"category.entertainment" = "娱乐";
+"category.utilities" = "水电";
+"category.other" = "其他";
+
+"list.searchPrompt" = "搜索商家或备注";
+"list.totalSpending" = "总支出";
+"list.categoryFilter" = "分类筛选";
+"list.all" = "全部";
+"list.receiptsCount" = "收据 (%d)";
+"list.noMatchingReceipts" = "没有符合条件的收据";
+"list.adjustFilters" = "调整时间、分类或搜索条件后再查看。";
+"list.noReceiptsTitle" = "还没有收据";
+"list.noReceiptsMessage" = "点击右上角相机按钮\n扫描您的第一张收据";
+
+"filter.period" = "时间范围";
+"filter.thisMonth" = "本月";
+"filter.thisYear" = "本年";
+"filter.allTime" = "全部";
+
+"sort.title" = "排序";
+"sort.added" = "添加时间";
+"sort.receiptDate" = "收据日期";
+
+"summary.receiptCount" = "%d 张收据";
+
+"stats.title" = "统计";
+"stats.byCurrency" = "按货币";
+"stats.byCategory" = "按分类";
+"stats.topMerchants" = "商家排行";
+
+"export.title" = "导出";
+"export.dateRange" = "日期范围";
+"export.startDate" = "开始日期";
+"export.endDate" = "结束日期";
+"export.matchingReceipts" = "符合条件的收据";
+"export.generateCSV" = "生成 CSV";
+"export.shareCSV" = "分享 CSV";
+"export.ready" = "导出文件已生成，可以分享。";
+
+"detail.basicInfo" = "基本信息";
+"detail.metadata" = "元数据";
+"detail.created" = "创建";
+"detail.updated" = "更新";
+"detail.receiptDetails" = "收据详情";
+"detail.confirmDeleteTitle" = "确认删除";
+"detail.confirmDeleteMessage" = "确定要删除这张收据吗？此操作无法撤销。";
+"detail.noLineItems" = "未识别到可靠的商品明细";
+
+"duplicate.possibleTitle" = "可能重复";
+"duplicate.possibleMessage" = "已存在一张相似收据：\n%@\n%@ · %@";
+
+"csv.id" = "ID";
+"csv.currency" = "货币";
+"csv.time" = "时间";

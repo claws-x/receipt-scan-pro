@@ -1,6 +1,15 @@
 {
   "colors" : [
     {
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0.741",
+          "green" : "0.420",
+          "red" : "0.067"
+        }
+      },
       "idiom" : "universal"
     }
   ],

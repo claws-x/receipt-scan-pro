@@ -3,10 +3,13 @@
 # ReceiptScanPro 构建验证脚本
 
 set -e
+set -o pipefail
 
 PROJECT_DIR="/Users/aiagent_master/.openclaw/workspace-sub/receipt-scan-pro/ReceiptScanPro"
 PROJECT_FILE="$PROJECT_DIR/ReceiptScanPro.xcodeproj"
 SCHEME="ReceiptScanPro"
+DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+XCODEBUILD="$DEVELOPER_DIR/usr/bin/xcodebuild"
 
 echo "=== ReceiptScanPro 构建验证 ==="
 echo ""
@@ -23,6 +26,7 @@ echo "✅ 项目文件存在"
 # 检查必要源文件
 REQUIRED_FILES=(
     "ReceiptScanPro/ReceiptScanProApp.swift"
+    "ReceiptScanPro/Localization.swift"
     "ReceiptScanPro/Views/ContentView.swift"
     "ReceiptScanPro/Models/Receipt.swift"
     "ReceiptScanPro/Services/OCRService.swift"
@@ -49,34 +53,36 @@ echo ""
 echo "✅ 所有必要源文件存在"
 
 # 尝试编译 (如果有 Xcode)
-if command -v xcodebuild &> /dev/null; then
+if [ -x "$XCODEBUILD" ]; then
     echo ""
-    echo "开始编译..."
+    echo "开始编译 (Release / generic iOS, no signing)..."
     echo ""
     
     cd "$PROJECT_DIR"
     
-    if xcodebuild -project ReceiptScanPro.xcodeproj \
+    if DEVELOPER_DIR="$DEVELOPER_DIR" "$XCODEBUILD" -project ReceiptScanPro.xcodeproj \
         -scheme ReceiptScanPro \
-        -configuration Debug \
-        -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+        -configuration Release \
+        -destination 'generic/platform=iOS' \
+        CODE_SIGNING_ALLOWED=NO \
         build 2>&1 | tee /tmp/receipt_scan_build.log; then
         echo ""
         echo "✅ 编译成功"
     else
         echo ""
-        echo "⚠️ 编译失败 (可能是签名配置问题)"
+        echo "⚠️ 编译失败"
         echo "请检查:"
         echo "1. Xcode 是否已安装"
-        echo "2. 是否已选择开发团队"
-        echo "3. iOS Simulator 是否可用"
+        echo "2. 是否可用当前 iOS SDK"
+        echo "3. 代码或资源是否有新增错误"
         echo ""
         echo "详细日志：/tmp/receipt_scan_build.log"
+        exit 1
     fi
 else
     echo ""
-    echo "⚠️ xcodebuild 未找到，跳过编译验证"
-    echo "请在 Mac 上打开 Xcode 进行编译"
+    echo "⚠️ 未找到完整 Xcode，跳过编译验证"
+    echo "期望路径：$XCODEBUILD"
 fi
 
 echo ""

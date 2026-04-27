@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "ReceiptScan Pro";
+"NSCameraUsageDescription" = "Use the camera to scan receipts and invoices. Text recognition happens on this device.";
+"NSPhotoLibraryUsageDescription" = "Choose existing receipt or invoice photos for on-device text recognition.";

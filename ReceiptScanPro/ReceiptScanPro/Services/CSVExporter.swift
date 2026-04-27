@@ -6,6 +6,23 @@ class CSVExporter {
     static let shared = CSVExporter()
     
     private init() {}
+
+    static func localizedHeaderRow() -> String {
+        [
+            L10n.string("csv.id"),
+            L10n.title,
+            L10n.amount,
+            L10n.string("csv.currency"),
+            L10n.date,
+            L10n.string("csv.time"),
+            L10n.merchant,
+            L10n.address,
+            L10n.phoneNumber,
+            L10n.category,
+            L10n.lineItems,
+            L10n.notes
+        ].joined(separator: ",") + "\n"
+    }
     
     /// 导出收据列表为 CSV 文件
     /// - Parameters:
@@ -13,16 +30,21 @@ class CSVExporter {
     ///   - fileName: 文件名 (不含扩展名)
     /// - Returns: CSV 文件 URL
     func export(receipts: [Receipt], fileName: String = "receipts_export") -> URL? {
-        var csv = "ID，标题，金额，日期，商家，分类，备注\n"
+        var csv = "\u{FEFF}" + Self.localizedHeaderRow()
         
         for receipt in receipts.sorted(by: { $0.date < $1.date }) {
             let line = [
                 receipt.id.uuidString,
                 escapeCSV(receipt.title),
-                String(receipt.amount),
+                receipt.csvAmount,
+                receipt.normalizedCurrencyCode,
                 formatDate(receipt.date),
+                formatTime(receipt.date),
                 escapeCSV(receipt.merchant),
-                receipt.category.rawValue,
+                escapeCSV(receipt.address),
+                escapeCSV(receipt.phoneNumber),
+                receipt.categoryDisplayName,
+                escapeCSV(receipt.csvLineItems),
                 escapeCSV(receipt.notes)
             ].joined(separator: ",")
             csv.append(line + "\n")
@@ -33,7 +55,7 @@ class CSVExporter {
         let fileURL = tempDir.appendingPathComponent("\(fileName).csv")
         
         do {
-            try csv.write(to: fileURL, encoding: .utf8)
+            try csv.write(to: fileURL, atomically: true, encoding: .utf8)
             return fileURL
         } catch {
             print("Failed to export CSV: \(error)")
@@ -59,6 +81,12 @@ class CSVExporter {
     private func formatDate(_ date: Date) -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
+        return formatter.string(from: date)
+    }
+
+    private func formatTime(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
         return formatter.string(from: date)
     }
 }

@@ -9,10 +9,10 @@ enum StoreError: LocalizedError {
     
     var errorDescription: String? {
         switch self {
-        case .saveFailed: return "保存失败"
-        case .loadFailed: return "加载失败"
-        case .deleteFailed: return "删除失败"
-        case .notFound: return "未找到记录"
+        case .saveFailed: return L10n.string("store.saveFailed")
+        case .loadFailed: return L10n.string("store.loadFailed")
+        case .deleteFailed: return L10n.string("store.deleteFailed")
+        case .notFound: return L10n.string("store.notFound")
         }
     }
 }
@@ -22,16 +22,21 @@ class ReceiptStore {
     static let shared = ReceiptStore()
     
     private let saveKey = "receipts"
+    private let customCategoriesKey = "customCategories"
     private var receipts: [Receipt] = []
+    private var customCategories: [String] = []
     
     private init() {
         load()
+        loadCustomCategories()
     }
     
     // MARK: - CRUD
     
     /// 保存新收据
     func save(_ receipt: Receipt) throws {
+        rememberCustomCategory(receipt.customCategoryName)
+
         // 检查是否已存在
         if let index = receipts.firstIndex(where: { $0.id == receipt.id }) {
             // 更新现有记录
@@ -44,10 +49,11 @@ class ReceiptStore {
         }
         
         try persist()
+        persistCustomCategories()
     }
     
     /// 获取所有收据
-    funcfetchAll() -> [Receipt] {
+    func fetchAll() -> [Receipt] {
         return receipts.sorted { $0.date > $1.date } // 按日期倒序
     }
     
@@ -55,11 +61,27 @@ class ReceiptStore {
     func fetch(id: UUID) -> Receipt? {
         return receipts.first { $0.id == id }
     }
+
+    /// 查找可能重复的收据。用于保存前提醒，不自动阻止用户保存。
+    func potentialDuplicate(for receipt: Receipt) -> Receipt? {
+        receipts.first { candidate in
+            candidate.id != receipt.id && isPotentialDuplicate(candidate, receipt)
+        }
+    }
     
     /// 根据分类获取收据
     func fetch(category: Receipt.Category) -> [Receipt] {
-        return receipts.filter { $0.category == category }
+        return receipts.filter { $0.customCategoryName == nil && $0.category == category }
             .sorted { $0.date > $1.date }
+    }
+
+    func fetchCustomCategories() -> [String] {
+        normalizedCustomCategories(customCategories + receipts.compactMap(\.customCategoryName))
+    }
+
+    func saveCustomCategory(_ name: String) {
+        rememberCustomCategory(Receipt.normalizedCustomCategory(name))
+        persistCustomCategories()
     }
     
     /// 删除收据
@@ -78,6 +100,11 @@ class ReceiptStore {
         return receipts.filter { receipt in
             receipt.merchant.lowercased().contains(lowercasedQuery) ||
             receipt.title.lowercased().contains(lowercasedQuery) ||
+            receipt.address.lowercased().contains(lowercasedQuery) ||
+            receipt.phoneNumber.lowercased().contains(lowercasedQuery) ||
+            receipt.categoryDisplayName.lowercased().contains(lowercasedQuery) ||
+            receipt.csvLineItems.lowercased().contains(lowercasedQuery) ||
+            receipt.ocrText.lowercased().contains(lowercasedQuery) ||
             receipt.notes.lowercased().contains(lowercasedQuery)
         }
         .sorted { $0.date > $1.date }
@@ -132,16 +159,21 @@ class ReceiptStore {
     
     /// 导出所有收据为 CSV 格式
     func exportToCSV() -> String {
-        var csv = "ID，标题，金额，日期，商家，分类，备注\n"
+        var csv = CSVExporter.localizedHeaderRow()
         
         for receipt in receipts.sorted(by: { $0.date < $1.date }) {
             let line = [
                 receipt.id.uuidString,
                 escapeCSV(receipt.title),
-                String(receipt.amount),
+                receipt.csvAmount,
+                receipt.normalizedCurrencyCode,
                 formatDate(receipt.date),
+                formatTime(receipt.date),
                 escapeCSV(receipt.merchant),
-                receipt.category.rawValue,
+                escapeCSV(receipt.address),
+                escapeCSV(receipt.phoneNumber),
+                receipt.categoryDisplayName,
+                escapeCSV(receipt.csvLineItems),
                 escapeCSV(receipt.notes)
             ].joined(separator: ",")
             csv.append(line + "\n")
@@ -161,5 +193,87 @@ class ReceiptStore {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter.string(from: date)
+    }
+
+    private func formatTime(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        return formatter.string(from: date)
+    }
+
+    private func loadCustomCategories() {
+        customCategories = normalizedCustomCategories(UserDefaults.standard.stringArray(forKey: customCategoriesKey) ?? [])
+    }
+
+    private func persistCustomCategories() {
+        UserDefaults.standard.set(customCategories, forKey: customCategoriesKey)
+    }
+
+    private func rememberCustomCategory(_ name: String?) {
+        guard let name else {
+            return
+        }
+        let existingKeys = Set(customCategories.map(customCategoryIdentity))
+        guard !existingKeys.contains(customCategoryIdentity(name)) else {
+            return
+        }
+        customCategories.append(name)
+        customCategories = normalizedCustomCategories(customCategories)
+    }
+
+    private func normalizedCustomCategories(_ values: [String]) -> [String] {
+        var seen = Set<String>()
+        var result: [String] = []
+
+        for value in values {
+            guard let normalized = Receipt.normalizedCustomCategory(value) else {
+                continue
+            }
+            let key = customCategoryIdentity(normalized)
+            guard !seen.contains(key) else {
+                continue
+            }
+            seen.insert(key)
+            result.append(normalized)
+        }
+
+        return result.sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+    }
+
+    private func customCategoryIdentity(_ name: String) -> String {
+        name
+            .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: .current)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+    }
+
+    private func isPotentialDuplicate(_ lhs: Receipt, _ rhs: Receipt) -> Bool {
+        let sameDay = Calendar.current.isDate(lhs.date, inSameDayAs: rhs.date)
+        let sameCurrency = lhs.normalizedCurrencyCode == rhs.normalizedCurrencyCode
+        let sameAmount = abs(lhs.amount - rhs.amount) < 0.01
+
+        guard sameDay, sameCurrency, sameAmount else {
+            return false
+        }
+
+        let lhsKey = duplicateMerchantKey(lhs)
+        let rhsKey = duplicateMerchantKey(rhs)
+
+        if lhsKey.isEmpty || rhsKey.isEmpty {
+            return true
+        }
+
+        return lhsKey == rhsKey || lhsKey.contains(rhsKey) || rhsKey.contains(lhsKey)
+    }
+
+    private func duplicateMerchantKey(_ receipt: Receipt) -> String {
+        let source = receipt.merchant.isEmpty ? receipt.title : receipt.merchant
+        return source
+            .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: .current)
+            .unicodeScalars
+            .filter { CharacterSet.alphanumerics.contains($0) }
+            .map(String.init)
+            .joined()
+            .lowercased()
     }
 }

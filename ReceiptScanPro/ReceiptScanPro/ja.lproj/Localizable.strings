@@ -1,0 +1,108 @@
+"app.title" = "ReceiptScan Pro";
+
+"common.ok" = "OK";
+"common.cancel" = "キャンセル";
+"common.save" = "保存";
+"common.edit" = "編集";
+"common.delete" = "削除";
+"common.done" = "完了";
+"common.saveAnyway" = "そのまま保存";
+
+"error.operationFailed" = "操作に失敗しました";
+"error.genericRetry" = "しばらくしてからもう一度お試しください。";
+"error.saveFailedFormat" = "保存に失敗しました：%@";
+"error.deleteFailedFormat" = "削除に失敗しました：%@";
+
+"store.saveFailed" = "保存に失敗しました";
+"store.loadFailed" = "読み込みに失敗しました";
+"store.deleteFailed" = "削除に失敗しました";
+"store.notFound" = "記録が見つかりません";
+
+"ocr.invalidImage" = "無効な画像です";
+"ocr.noTextFound" = "文字を認識できませんでした";
+"ocr.recognitionFailed" = "認識に失敗しました";
+
+"scan.instruction" = "レシートまたは請求書を枠内に入れてください";
+"scan.selectFromPhotos" = "写真を選択";
+"scan.takePhoto" = "撮影";
+"scan.processing" = "認識中...";
+"scan.scanReceipt" = "レシートをスキャン";
+"scan.unableToScan" = "スキャンできません";
+"scan.photoLibraryUnavailable" = "このデバイスでは写真ライブラリを利用できません。";
+"scan.cameraUnavailable" = "このデバイスではカメラを利用できません。実機で撮影するか、写真から画像を選択してください。";
+"scan.recognitionResult" = "認識結果";
+"scan.confirmReceipt" = "レシートを確認";
+"scan.invalidAmount" = "有効な金額を入力してください。";
+
+"receipt.untitled" = "無題のレシート";
+
+"field.title" = "タイトル";
+"field.merchant" = "店舗";
+"field.amount" = "金額";
+"field.currency" = "通貨";
+"field.date" = "日付";
+"field.address" = "店舗住所";
+"field.phoneNumber" = "電話";
+"field.category" = "カテゴリ";
+"field.customCategory" = "カスタムカテゴリ";
+"field.lineItems" = "購入品目";
+"field.ocrText" = "OCRテキスト";
+"field.notes" = "メモ";
+
+"category.dining" = "飲食";
+"category.transport" = "交通";
+"category.office" = "オフィス";
+"category.entertainment" = "娯楽";
+"category.utilities" = "公共料金";
+"category.other" = "その他";
+
+"list.searchPrompt" = "店舗またはメモを検索";
+"list.totalSpending" = "合計支出";
+"list.categoryFilter" = "カテゴリフィルター";
+"list.all" = "すべて";
+"list.receiptsCount" = "レシート (%d)";
+"list.noMatchingReceipts" = "条件に一致するレシートはありません";
+"list.adjustFilters" = "期間、カテゴリ、検索条件を調整してください。";
+"list.noReceiptsTitle" = "レシートがありません";
+"list.noReceiptsMessage" = "右上のカメラボタンをタップして\n最初のレシートをスキャンしてください";
+
+"filter.period" = "期間";
+"filter.thisMonth" = "今月";
+"filter.thisYear" = "今年";
+"filter.allTime" = "すべて";
+
+"sort.title" = "並び替え";
+"sort.added" = "追加日";
+"sort.receiptDate" = "レシート日";
+
+"summary.receiptCount" = "%d件のレシート";
+
+"stats.title" = "分析";
+"stats.byCurrency" = "通貨別";
+"stats.byCategory" = "カテゴリ別";
+"stats.topMerchants" = "上位店舗";
+
+"export.title" = "エクスポート";
+"export.dateRange" = "日付範囲";
+"export.startDate" = "開始日";
+"export.endDate" = "終了日";
+"export.matchingReceipts" = "対象レシート";
+"export.generateCSV" = "CSVを生成";
+"export.shareCSV" = "CSVを共有";
+"export.ready" = "エクスポートファイルを共有できます。";
+
+"detail.basicInfo" = "基本情報";
+"detail.metadata" = "メタデータ";
+"detail.created" = "作成";
+"detail.updated" = "更新";
+"detail.receiptDetails" = "レシート詳細";
+"detail.confirmDeleteTitle" = "削除の確認";
+"detail.confirmDeleteMessage" = "このレシートを削除してもよろしいですか？この操作は取り消せません。";
+"detail.noLineItems" = "信頼できる購入品目を認識できませんでした";
+
+"duplicate.possibleTitle" = "重複の可能性";
+"duplicate.possibleMessage" = "類似したレシートが既にあります：\n%@\n%@ · %@";
+
+"csv.id" = "ID";
+"csv.currency" = "通貨";
+"csv.time" = "時刻";

@@ -18,10 +18,13 @@
 		A1000009 /* ReceiptDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000009 /* ReceiptDetailView.swift */; };
 		A1000010 /* CSVExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000010 /* CSVExporter.swift */; };
 		A1000011 /* ReceiptViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000011 /* ReceiptViewModel.swift */; };
+		A1000012 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A2000012 /* PrivacyInfo.xcprivacy */; };
+		A1000013 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000013 /* Localization.swift */; };
+		A1000014 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A5000008 /* Localizable.strings */; };
+		A1000015 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A5000009 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A3000001 /* ReceiptScanPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReceiptScanPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000001 /* ReceiptScanProApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptScanProApp.swift; sourceTree = "<group>"; };
 		A2000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A2000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -33,6 +36,17 @@
 		A2000009 /* ReceiptDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptDetailView.swift; sourceTree = "<group>"; };
 		A2000010 /* CSVExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporter.swift; sourceTree = "<group>"; };
 		A2000011 /* ReceiptViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptViewModel.swift; sourceTree = "<group>"; };
+		A2000012 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A2000013 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		A2000014 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A2000015 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		A2000016 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A2000017 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A2000018 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A2000019 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A3000001 /* ReceiptScanPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReceiptScanPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB22C45F2F9E174A00427BAB /* zh-HK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-HK"; path = "zh-HK.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		CB22C4602F9E174A00427BAB /* zh-HK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-HK"; path = "zh-HK.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,11 +72,14 @@
 			isa = PBXGroup;
 			children = (
 				A2000001 /* ReceiptScanProApp.swift */,
-				A2000002 /* ContentView.swift */,
 				A5000004 /* Models */,
 				A5000005 /* Views */,
 				A5000006 /* Services */,
 				A5000007 /* ViewModels */,
+				A2000013 /* Localization.swift */,
+				A5000008 /* Localizable.strings */,
+				A5000009 /* InfoPlist.strings */,
+				A2000012 /* PrivacyInfo.xcprivacy */,
 				A2000003 /* Assets.xcassets */,
 			);
 			path = ReceiptScanPro;
@@ -87,6 +104,7 @@
 		A5000005 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				A2000002 /* ContentView.swift */,
 				A2000007 /* ScanView.swift */,
 				A2000008 /* ReceiptListView.swift */,
 				A2000009 /* ReceiptDetailView.swift */,
@@ -140,7 +158,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
+				LastUpgradeCheck = 2640;
 				TargetAttributes = {
 					A6000001 = {
 						CreatedOnToolsVersion = 15.0;
@@ -154,6 +172,9 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				ja,
+				"zh-HK",
 			);
 			mainGroup = A5000001;
 			productRefGroup = A5000003 /* Products */;
@@ -171,6 +192,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1000003 /* Assets.xcassets in Resources */,
+				A1000012 /* PrivacyInfo.xcprivacy in Resources */,
+				A1000014 /* Localizable.strings in Resources */,
+				A1000015 /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -191,10 +215,36 @@
 				A1000009 /* ReceiptDetailView.swift in Sources */,
 				A1000010 /* CSVExporter.swift in Sources */,
 				A1000011 /* ReceiptViewModel.swift in Sources */,
+				A1000013 /* Localization.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		A5000008 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A2000014 /* en */,
+				A2000015 /* zh-Hans */,
+				A2000016 /* ja */,
+				CB22C45F2F9E174A00427BAB /* zh-HK */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A5000009 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A2000017 /* en */,
+				A2000018 /* zh-Hans */,
+				A2000019 /* ja */,
+				CB22C4602F9E174A00427BAB /* zh-HK */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		AB000001 /* Debug */ = {
@@ -202,6 +252,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -255,6 +306,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -265,6 +317,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -311,6 +364,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -323,9 +377,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = F4UKS993XA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ReceiptScan Pro";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Use the camera to scan receipts and invoices. Text recognition happens on this device.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose existing receipt or invoice photos for on-device text recognition.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -351,9 +408,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = F4UKS993XA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ReceiptScan Pro";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Use the camera to scan receipts and invoices. Text recognition happens on this device.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose existing receipt or invoice photos for on-device text recognition.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

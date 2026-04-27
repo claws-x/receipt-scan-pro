@@ -1,0 +1,108 @@
+"app.title" = "ReceiptScan Pro";
+
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.edit" = "Edit";
+"common.delete" = "Delete";
+"common.done" = "Done";
+"common.saveAnyway" = "Save Anyway";
+
+"error.operationFailed" = "Operation Failed";
+"error.genericRetry" = "Please try again later.";
+"error.saveFailedFormat" = "Save failed: %@";
+"error.deleteFailedFormat" = "Delete failed: %@";
+
+"store.saveFailed" = "Save failed";
+"store.loadFailed" = "Load failed";
+"store.deleteFailed" = "Delete failed";
+"store.notFound" = "Record not found";
+
+"ocr.invalidImage" = "Invalid image";
+"ocr.noTextFound" = "No text was recognized";
+"ocr.recognitionFailed" = "Recognition failed";
+
+"scan.instruction" = "Place the receipt or invoice inside the frame";
+"scan.selectFromPhotos" = "Choose Photo";
+"scan.takePhoto" = "Take Photo";
+"scan.processing" = "Recognizing...";
+"scan.scanReceipt" = "Scan Receipt";
+"scan.unableToScan" = "Unable to Scan";
+"scan.photoLibraryUnavailable" = "Photo Library is unavailable on this device.";
+"scan.cameraUnavailable" = "Camera is unavailable on this device. Use a real device to take a photo, or choose an image from Photos.";
+"scan.recognitionResult" = "Recognition Result";
+"scan.confirmReceipt" = "Confirm Receipt";
+"scan.invalidAmount" = "Enter a valid amount.";
+
+"receipt.untitled" = "Untitled Receipt";
+
+"field.title" = "Title";
+"field.merchant" = "Merchant";
+"field.amount" = "Amount";
+"field.currency" = "Currency";
+"field.date" = "Date";
+"field.address" = "Store Address";
+"field.phoneNumber" = "Phone";
+"field.category" = "Category";
+"field.customCategory" = "Custom Category";
+"field.lineItems" = "Items";
+"field.ocrText" = "OCR Text";
+"field.notes" = "Notes";
+
+"category.dining" = "Dining";
+"category.transport" = "Transport";
+"category.office" = "Office";
+"category.entertainment" = "Entertainment";
+"category.utilities" = "Utilities";
+"category.other" = "Other";
+
+"list.searchPrompt" = "Search merchants or notes";
+"list.totalSpending" = "Total Spending";
+"list.categoryFilter" = "Category Filter";
+"list.all" = "All";
+"list.receiptsCount" = "Receipts (%d)";
+"list.noMatchingReceipts" = "No matching receipts";
+"list.adjustFilters" = "Adjust the period, category, or search terms to see more receipts.";
+"list.noReceiptsTitle" = "No Receipts Yet";
+"list.noReceiptsMessage" = "Tap the camera button in the top-right corner to scan your first receipt.";
+
+"filter.period" = "Period";
+"filter.thisMonth" = "This Month";
+"filter.thisYear" = "This Year";
+"filter.allTime" = "All";
+
+"sort.title" = "Sort";
+"sort.added" = "Added";
+"sort.receiptDate" = "Receipt Date";
+
+"summary.receiptCount" = "%d receipts";
+
+"stats.title" = "Analytics";
+"stats.byCurrency" = "By Currency";
+"stats.byCategory" = "By Category";
+"stats.topMerchants" = "Top Merchants";
+
+"export.title" = "Export";
+"export.dateRange" = "Date Range";
+"export.startDate" = "Start Date";
+"export.endDate" = "End Date";
+"export.matchingReceipts" = "Matching Receipts";
+"export.generateCSV" = "Generate CSV";
+"export.shareCSV" = "Share CSV";
+"export.ready" = "The export is ready to share.";
+
+"detail.basicInfo" = "Basic Info";
+"detail.metadata" = "Metadata";
+"detail.created" = "Created";
+"detail.updated" = "Updated";
+"detail.receiptDetails" = "Receipt Details";
+"detail.confirmDeleteTitle" = "Delete Receipt?";
+"detail.confirmDeleteMessage" = "Are you sure you want to delete this receipt? This action cannot be undone.";
+"detail.noLineItems" = "No reliable item details recognized";
+
+"duplicate.possibleTitle" = "Possible Duplicate";
+"duplicate.possibleMessage" = "A similar receipt already exists:\n%@\n%@ · %@";
+
+"csv.id" = "ID";
+"csv.currency" = "Currency";
+"csv.time" = "Time";

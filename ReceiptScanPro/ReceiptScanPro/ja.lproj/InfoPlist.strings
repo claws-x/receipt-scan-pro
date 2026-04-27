@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "ReceiptScan Pro";
+"NSCameraUsageDescription" = "レシートや請求書を撮影し、このデバイス上で文字認識を行うために使用します。";
+"NSPhotoLibraryUsageDescription" = "既存のレシートまたは請求書の写真を選択し、このデバイス上で文字認識を行うために使用します。";

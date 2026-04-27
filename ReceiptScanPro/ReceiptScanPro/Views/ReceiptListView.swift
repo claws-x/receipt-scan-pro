@@ -2,18 +2,23 @@ import SwiftUI
 
 struct ReceiptListView: View {
     @ObservedObject var viewModel: ReceiptViewModel
-    @State private var showingExportOptions = false
     
     var body: some View {
         Group {
-            if viewModel.receipts.isEmpty {
+            if !viewModel.hasStoredReceipts {
                 EmptyStateView()
             } else {
                 receiptList
             }
         }
-        .searchable(text: $viewModel.searchText, prompt: "搜索商家或备注")
+        .searchable(text: $viewModel.searchText, prompt: Text(L10n.searchPrompt))
         .onChange(of: viewModel.searchText) { _, _ in
+            viewModel.applyFilters()
+        }
+        .onChange(of: viewModel.selectedTimeScope) { _, _ in
+            viewModel.applyFilters()
+        }
+        .onChange(of: viewModel.selectedSortMode) { _, _ in
             viewModel.applyFilters()
         }
     }
@@ -22,38 +27,61 @@ struct ReceiptListView: View {
         List {
             // 统计卡片
             Section {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("总支出")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                    Text(viewModel.totalAmount, format: .currency(code: "JPY"))
-                        .font(.title2)
-                        .fontWeight(.bold)
+                VStack(alignment: .leading, spacing: 12) {
+                    Picker(L10n.string("filter.period"), selection: $viewModel.selectedTimeScope) {
+                        ForEach(ReceiptTimeScope.allCases) { scope in
+                            Text(scope.title).tag(scope)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    Picker(L10n.string("sort.title"), selection: $viewModel.selectedSortMode) {
+                        ForEach(ReceiptSortMode.allCases) { mode in
+                            Text(mode.title).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    Divider()
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(L10n.totalSpending)
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+
+                        if viewModel.totalAmountsByCurrency.isEmpty {
+                            Text(L10n.string("list.noMatchingReceipts"))
+                                .font(.subheadline)
+                                .foregroundColor(.secondary)
+                        } else {
+                            CurrencyTotalsStack(totals: viewModel.totalAmountsByCurrency)
+                        }
+                    }
                 }
                 .padding(.vertical, 8)
             }
             
             // 分类筛选
-            Section("分类筛选") {
+            Section(L10n.categoryFilter) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
                         FilterChip(
-                            title: "全部",
-                            isSelected: viewModel.selectedCategory == nil,
-                            color: viewModel.selectedCategory == nil ? .blue : .gray
+                            title: L10n.all,
+                            isSelected: viewModel.selectedCategoryID == nil,
+                            color: viewModel.selectedCategoryID == nil ? .blue : .gray
                         ) {
-                            viewModel.selectedCategory = nil
+                            viewModel.selectedCategoryID = nil
                             viewModel.applyFilters()
                         }
                         
-                        ForEach(Receipt.Category.allCases, id: \.self) { category in
+                        ForEach(viewModel.categoryOptions) { category in
                             FilterChip(
-                                title: category.rawValue,
+                                title: category.title,
                                 icon: category.icon,
-                                isSelected: viewModel.selectedCategory == category,
+                                isSelected: viewModel.selectedCategoryID == category.id,
                                 color: Color(hex: category.color) ?? .gray
                             ) {
-                                viewModel.selectedCategory = category
+                                viewModel.selectedCategoryID = category.id
                                 viewModel.applyFilters()
                             }
                         }
@@ -63,21 +91,77 @@ struct ReceiptListView: View {
             }
             
             // 收据列表
-            Section("收据 (\(viewModel.receipts.count))") {
-                ForEach(viewModel.receipts) { receipt in
-                    NavigationLink(destination: ReceiptDetailView(viewModel: viewModel, receipt: receipt)) {
-                        ReceiptRowView(receipt: receipt)
+            if viewModel.receipts.isEmpty {
+                Section {
+                    EmptyFilteredStateView()
+                        .frame(maxWidth: .infinity)
+                }
+            } else {
+                ForEach(viewModel.receiptSections) { section in
+                    Section {
+                        ForEach(section.receipts) { receipt in
+                            NavigationLink(destination: ReceiptDetailView(viewModel: viewModel, receipt: receipt)) {
+                                ReceiptRowView(receipt: receipt)
+                            }
+                        }
+                        .onDelete { offsets in
+                            deleteReceipts(at: offsets, in: section)
+                        }
+                    } header: {
+                        PeriodSectionHeader(section: section)
                     }
                 }
-                .onDelete(perform: deleteReceipts)
             }
         }
         .listStyle(.insetGrouped)
     }
     
-    private func deleteReceipts(at offsets: IndexSet) {
+    private func deleteReceipts(at offsets: IndexSet, in section: ReceiptPeriodSection) {
         for index in offsets {
-            viewModel.deleteReceipt(viewModel.receipts[index])
+            viewModel.deleteReceipt(section.receipts[index])
+        }
+    }
+}
+
+// MARK: - Period Header
+
+struct PeriodSectionHeader: View {
+    let section: ReceiptPeriodSection
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(section.title)
+                    .font(.headline)
+                Spacer()
+                Text(L10n.receiptCount(section.receipts.count))
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+
+            CurrencyTotalsStack(totals: section.totals, alignment: .leading, amountFont: .caption, amountWeight: .semibold)
+                .foregroundColor(.secondary)
+        }
+        .textCase(nil)
+        .padding(.vertical, 4)
+    }
+}
+
+// MARK: - Currency Totals
+
+struct CurrencyTotalsStack: View {
+    let totals: [CurrencyTotal]
+    var alignment: HorizontalAlignment = .leading
+    var amountFont: Font = .title2
+    var amountWeight: Font.Weight = .bold
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: 3) {
+            ForEach(totals) { total in
+                Text(total.formattedAmount)
+                    .font(amountFont)
+                    .fontWeight(amountWeight)
+            }
         }
     }
 }
@@ -90,16 +174,16 @@ struct ReceiptRowView: View {
     var body: some View {
         HStack(spacing: 12) {
             // 分类图标
-            Text(receipt.category.icon)
+            Text(receipt.categoryIcon)
                 .font(.system(size: 30))
                 .frame(width: 50, height: 50)
-                .background(Color(hex: receipt.category.color)?.opacity(0.2))
+                .background(Color(hex: receipt.categoryColor)?.opacity(0.2))
                 .cornerRadius(10)
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(receipt.merchant)
                     .font(.headline)
-                Text(receipt.formattedDate)
+                Text(receipt.formattedDateTime)
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -109,7 +193,7 @@ struct ReceiptRowView: View {
             VStack(alignment: .trailing, spacing: 4) {
                 Text(receipt.formattedAmount)
                     .font(.headline)
-                Text(receipt.category.rawValue)
+                Text(receipt.categoryDisplayName)
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -154,16 +238,35 @@ struct EmptyStateView: View {
                 .font(.system(size: 60))
                 .foregroundColor(.gray.opacity(0.5))
             
-            Text("还没有收据")
+            Text(L10n.noReceiptsTitle)
                 .font(.title2)
                 .fontWeight(.medium)
             
-            Text("点击右上角相机按钮\n扫描您的第一张收据")
+            Text(L10n.noReceiptsMessage)
                 .font(.body)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
         }
         .padding()
+    }
+}
+
+struct EmptyFilteredStateView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "line.3.horizontal.decrease.circle")
+                .font(.system(size: 42))
+                .foregroundColor(.gray.opacity(0.55))
+
+            Text(L10n.string("list.noMatchingReceipts"))
+                .font(.headline)
+
+            Text(L10n.string("list.adjustFilters"))
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.vertical, 24)
     }
 }
 
@@ -187,6 +290,10 @@ extension Color {
     }
 }
 
-#Preview {
-    ReceiptListView(viewModel: ReceiptViewModel())
+#if DEBUG
+struct ReceiptListView_Previews: PreviewProvider {
+    static var previews: some View {
+        ReceiptListView(viewModel: ReceiptViewModel())
+    }
 }
+#endif
